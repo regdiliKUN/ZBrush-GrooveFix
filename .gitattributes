@@ -1,0 +1,4 @@
+# keep CRLF in .bat and the BOM in .ps1
+* -text
+*.zsc binary
+*.png binary

@@ -1,0 +1,6 @@
+numpy==2.5.5
+scipy==1.18.1
+scikit-image==0.26.0
+libigl==2.6.3
+manifold3d==3.5.5
+pyinstaller==6.22.3

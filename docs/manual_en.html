@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ZBrush Groove Fix - Manual</title>
+<style>
+  body { font-family: "Segoe UI", sans-serif; max-width: 860px; margin: 32px auto; padding: 0 20px; line-height: 1.65; color: #222; background: #fafafa; }
+  h1 { font-size: 26px; border-bottom: 2px solid #c8a96a; padding-bottom: 8px; }
+  h2 { font-size: 20px; margin-top: 30px; color: #6b4f1d; }
+  pre { white-space: pre-wrap; font-family: inherit; background: #fff; border: 1px solid #e3dccd; border-radius: 6px; padding: 14px 18px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  td, th { border: 1px solid #e3dccd; padding: 6px 10px; vertical-align: top; text-align: left; }
+  th { background: #f3ecdf; }
+</style>
+</head>
+<body>
+<h1>ZBrush Groove Fix</h1>
+<p>After DynaMesh, narrow grooves - the inner side of fingers and toes, cloth folds, hair partings - often bulge in from both sides and fuse, so the groove gets shallow or closed. Groove Fix cuts the damaged stretch open again after the shape of the intact groove at both ends: lumps sticking into the groove are removed, bridges across it are opened and the bottom runs on into both ends. Nothing outside the mask changes and the model is not remeshed.</p>
+<h2>Steps</h2>
+<pre>Step 1  Select the SubTool (the DynaMesh model; no subdivision levels or layers).
+Step 2  Ctrl-paint a mask as a strip along the damaged stretch of the groove, covering a little intact groove at both ends.
+Step 3  ZPlugin > Groove Fix > Preview Repair. The result replaces the SubTool; the changed area is lightly masked, places to check are masked dark.
+Step 4  Look at it from an angle. Apply keeps it and clears the mask. Undo Repair restores the model (mesh, polygroups, colours, mask); change Range or Depth and preview again.</pre>
+<h2>Sliders</h2>
+<table>
+<tr><th>Range</th><td>Width of the reopened groove; 100 = as wide as the intact ends.</td></tr>
+<tr><th>Depth</th><td>Depth of the reopened groove; 100 = as deep as the intact ends.</td></tr>
+</table>
+<h2>Reference</h2>
+<pre>Select the copy saved before DynaMesh (at the same place) and click Set Reference. With Use Reference on, the groove is cut after the reference instead of the intact ends.</pre>
+<h2>Notes</h2>
+<pre>Only material inside the groove is removed; nothing is added and nothing outside the mask changes.
+The changed area becomes triangles. DynaMesh again only at a higher resolution, or the groove fuses again.
+Undo Repair works within the current ZBrush session. Details of a failed run: C:\ZGroove\report_log.txt.
+While it computes, a black command window is open; it closes by itself, do not close it.
+Meshes without polypaint work too: the plugin switches Colorize on for the export (that is how the mask gets out) and back afterwards.
+Known limits: a lump right at the end of a groove may be missed; a hairline slit thinner than one edge at the groove bottom may stay; two runs on the same input may differ slightly in places (less than one edge).</pre>
+<p><small>Groove Fix 1.0.0</small></p>
+</body>
+</html>

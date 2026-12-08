@@ -1,0 +1,16 @@
+.venv*/
+__pycache__/
+*.pyc
+dist/
+release/
+build/test/
+HANDOFF.md
+tests/vm/
+tests/dbg*.py
+tests/sweep*.py
+# acceptance output: keep only the report and its pictures
+验收/*
+!验收/验收报告.html
+!验收/*_s0_sections.png
+!验收/*_s0_3d.png
+!验收/界面截图/

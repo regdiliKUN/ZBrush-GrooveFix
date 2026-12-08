@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>沟槽修复 验收报告</title>
+<style>body{font-family:"Microsoft YaHei",sans-serif;max-width:1180px;margin:24px auto;padding:0 16px;line-height:1.6;color:#222}table{border-collapse:collapse;margin:10px 0}td,th{border:1px solid #ccc;padding:4px 8px;font-size:13px;text-align:center}th{background:#f2ead9}.ok{color:#1a7f37;font-weight:bold}.bad{color:#c62828;font-weight:bold}img{max-width:100%;border:1px solid #ddd;margin:6px 0}h2{margin-top:34px;border-bottom:1px solid #ddd}</style></head><body>
+<h1>ZBrush 沟槽修复 验收报告</h1>
+<p>生成时间 2026-12-08 11:34。测试件是带窄沟的解析模型（真值），用模拟 DynaMesh（体素化 + 模糊）把窄的地方糊住，再按“沿受损段涂遮罩、两端多盖一点完好的沟”的方式给出遮罩，跑修复后和修复前、真值对比。每个模型用 4 种不同的体素网格偏移（糊法各不相同），另加四边面输入。</p>
+<h2>汇总</h2><table><tr><th>用例</th><th>结论</th><th>糊住段沟深 修复前→后 / 两端</th><th>最浅处/两端</th><th>小桥 修复前→后</th><th>凸粒处沟宽 前→后 / 完好处</th><th>沟底最大跳变</th><th>遮罩外改动</th><th>多出的材料</th><th>破面</th><th>自交</th><th>擦边接触</th><th>耗时</th></tr>
+<tr><td>knuckle_s0</td><td class=ok>通过</td><td>0.04 → 1.33 / 1.38</td><td>0.88</td><td>6 → 0</td><td>-</td><td>0.08</td><td>0 点 / 0 面</td><td>0.000000</td><td>0</td><td>0</td><td>0</td><td>3.11s</td></tr>
+<tr><td>knuckle_s1</td><td class=ok>通过</td><td>0.05 → 1.43 / 1.34</td><td>1.00</td><td>6 → 0</td><td>-</td><td>0.08</td><td>0 点 / 0 面</td><td>0.000000</td><td>0</td><td>0</td><td>0</td><td>3.02s</td></tr>
+<tr><td>knuckle_s2</td><td class=ok>通过</td><td>0.06 → 1.43 / 1.38</td><td>0.94</td><td>6 → 0</td><td>-</td><td>0.08</td><td>0 点 / 0 面</td><td>0.000000</td><td>0</td><td>0</td><td>0</td><td>3.06s</td></tr>
+<tr><td>knuckle_s3</td><td class=ok>通过</td><td>0.04 → 1.44 / 1.34</td><td>1.00</td><td>6 → 0</td><td>-</td><td>0.12</td><td>0 点 / 0 面</td><td>0.000000</td><td>0</td><td>0</td><td>0</td><td>3.01s</td></tr>
+<tr><td>cloth_s0</td><td class=ok>通过</td><td>0.03 → 1.75 / 2.02</td><td>0.82</td><td>0 → 0</td><td>0.41 → 0.58 / 0.67</td><td>0.20</td><td>0 点 / 0 面</td><td>0.000000</td><td>0</td><td>0</td><td>0</td><td>6.35s</td></tr>
+<tr><td>cloth_s1</td><td class=ok>通过</td><td>0.03 → 1.72 / 2.02</td><td>0.78</td><td>0 → 0</td><td>0.50 → 0.62 / 0.67</td><td>0.08</td><td>0 点 / 0 面</td><td>0.000000</td><td>0</td><td>0</td><td>0</td><td>6.41s</td></tr>
+<tr><td>cloth_s2</td><td class=ok>通过</td><td>0.03 → 1.75 / 1.98</td><td>0.86</td><td>0 → 0</td><td>0.46 → 0.58 / 0.68</td><td>0.08</td><td>0 点 / 0 面</td><td>0.000000</td><td>0</td><td>0</td><td>0</td><td>6.38s</td></tr>
+<tr><td>cloth_s3</td><td class=ok>通过</td><td>0.03 → 1.84 / 2.02</td><td>0.86</td><td>0 → 0</td><td>0.46 → 0.59 / 0.66</td><td>0.08</td><td>0 点 / 0 面</td><td>0.000000</td><td>0</td><td>0</td><td>0</td><td>6.41s</td></tr>
+<tr><td>hair_s0</td><td class=ok>通过</td><td>0.22 → 1.81 / 1.74</td><td>1.02</td><td>0 → 0</td><td>-</td><td>0.04</td><td>0 点 / 0 面</td><td>0.000000</td><td>0</td><td>0</td><td>0</td><td>2.67s</td></tr>
+<tr><td>hair_s1</td><td class=ok>通过</td><td>0.22 → 1.77 / 1.74</td><td>0.98</td><td>0 → 0</td><td>-</td><td>0.04</td><td>0 点 / 0 面</td><td>0.000000</td><td>0</td><td>0</td><td>0</td><td>2.61s</td></tr>
+<tr><td>hair_s2</td><td class=ok>通过</td><td>0.26 → 1.90 / 1.78</td><td>1.02</td><td>0 → 0</td><td>-</td><td>0.04</td><td>0 点 / 0 面</td><td>0.000000</td><td>0</td><td>0</td><td>0</td><td>2.69s</td></tr>
+<tr><td>hair_s3</td><td class=ok>通过</td><td>0.22 → 1.91 / 1.78</td><td>1.04</td><td>0 → 0</td><td>-</td><td>0.04</td><td>0 点 / 0 面</td><td>0.000000</td><td>0</td><td>0</td><td>0</td><td>2.74s</td></tr>
+<tr><td>knuckle_quad</td><td class=ok>通过</td><td>0.04 → 1.47 / 1.38</td><td>0.97</td><td>6 → 0</td><td>-</td><td>0.08</td><td>0 点 / 0 面</td><td>0.000000</td><td>0</td><td>0</td><td>0</td><td>2.91s</td></tr>
+<tr><td>cloth_quad</td><td class=ok>通过</td><td>0.03 → 1.74 / 2.02</td><td>0.82</td><td>0 → 0</td><td>0.41 → 0.58 / 0.67</td><td>0.16</td><td>0 点 / 0 面</td><td>0.000000</td><td>0</td><td>0</td><td>0</td><td>6.29s</td></tr>
+</table>
+<p>沟深、沟宽的单位和模型相同（网格边长约 0.42）。“两端”指同一模型上没有被糊住的沟段。“擦边接触”是两片曲面只沿一条线或一个点相碰、并不互相穿插的情况，单独列出供参考。</p>
+<h2>弯曲指节（knuckle_s0）</h2>
+<ul><li class=ok>✔ 计算完成</li><li class=ok>✔ 堵住的沟段重新打开（沟深 ≥ 两端的 75%）</li><li class=ok>✔ 小桥全部打通</li><li class=ok>✔ 沟底自然接回两端（相邻截面沟深跳变 ≤ 1 个网格边长）</li><li class=ok>✔ 遮罩外网格一点没动</li><li class=ok>✔ 只减不加（周围轮廓没被改）</li><li class=ok>✔ 没有新增破面</li><li class=ok>✔ 没有自交</li></ul>
+<p>计算程序识别：填平的沟 1 段、粘连的桥 1 处、凸粒 0 处；需要人工确认的标记 3 个。</p>
+<p>截面（绿 = 真值，红 = DynaMesh 后，蓝 = 修复后）</p><img src="knuckle_s0_sections.png">
+<p>斜视（左 = DynaMesh 后，右 = 修复后）</p><img src="knuckle_s0_3d.png">
+<h2>衣褶（cloth_s0）</h2>
+<ul><li class=ok>✔ 计算完成</li><li class=ok>✔ 堵住的沟段重新打开（沟深 ≥ 两端的 75%）</li><li class=ok>✔ 小桥全部打通</li><li class=ok>✔ 凸粒消失（凸粒处沟宽 ≥ 完好处的 80%）</li><li class=ok>✔ 沟底自然接回两端（相邻截面沟深跳变 ≤ 1 个网格边长）</li><li class=ok>✔ 遮罩外网格一点没动</li><li class=ok>✔ 只减不加（周围轮廓没被改）</li><li class=ok>✔ 没有新增破面</li><li class=ok>✔ 没有自交</li></ul>
+<p>计算程序识别：填平的沟 5 段、粘连的桥 2 处、凸粒 1 处；需要人工确认的标记 3 个。</p>
+<p>截面（绿 = 真值，红 = DynaMesh 后，蓝 = 修复后）</p><img src="cloth_s0_sections.png">
+<p>斜视（左 = DynaMesh 后，右 = 修复后）</p><img src="cloth_s0_3d.png">
+<h2>发缝（hair_s0）</h2>
+<ul><li class=ok>✔ 计算完成</li><li class=ok>✔ 堵住的沟段重新打开（沟深 ≥ 两端的 75%）</li><li class=ok>✔ 小桥全部打通</li><li class=ok>✔ 沟底自然接回两端（相邻截面沟深跳变 ≤ 1 个网格边长）</li><li class=ok>✔ 遮罩外网格一点没动</li><li class=ok>✔ 只减不加（周围轮廓没被改）</li><li class=ok>✔ 没有新增破面</li><li class=ok>✔ 没有自交</li></ul>
+<p>计算程序识别：填平的沟 3 段、粘连的桥 2 处、凸粒 0 处；需要人工确认的标记 2 个。</p>
+<p>截面（绿 = 真值，红 = DynaMesh 后，蓝 = 修复后）</p><img src="hair_s0_sections.png">
+<p>斜视（左 = DynaMesh 后，右 = 修复后）</p><img src="hair_s0_3d.png">
+</body></html>
