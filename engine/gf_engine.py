@@ -24,7 +24,7 @@ import groove  # noqa: E402
 import carve  # noqa: E402
 from sdf import LocalSDF, WindingSDF  # noqa: E402
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 MSG = {
     "NOMASK": ("没有找到遮罩。请先用遮罩（按住 Ctrl 涂）把受损的那段沟盖住，两端各多盖一点完好的沟。",
@@ -42,7 +42,7 @@ MSG = {
     "SUBDIV": ("", ""),
     "READ": ("读不了导出的模型文件。", "Could not read the exported model."),
     "CRASH": ("计算程序出错了（已自动重试）。请再点一次「修复预览」；详细记录在 C:\\ZGroove\\report_log.txt。",
-              "The engine failed (retried once). Click Repair Preview again; details: C:\\ZGroove\\report_log.txt."),
+              "The engine failed (retried automatically). Click Preview Repair again; details: C:\\ZGroove\\report_log.txt."),
 }
 
 

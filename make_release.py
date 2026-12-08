@@ -11,7 +11,7 @@ import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-VER = sys.argv[1] if len(sys.argv) > 1 else "1.0.0"
+VER = sys.argv[1] if len(sys.argv) > 1 else "1.0.1"
 
 README = """ZBrush 沟槽修复插件（GrooveFix）v{ver}
 

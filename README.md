@@ -17,7 +17,7 @@ ZBrush 里 DynaMesh（分辨率 192）后的衣褶。左：DynaMesh 后，沟被
 
 ## 安装
 
-1. 在 [Releases](../../releases) 里下载 `GrooveFix_v1.0.0.zip`，完整解压。
+1. 在 [Releases](../../releases) 里下载 `GrooveFix_v1.0.1.zip`，完整解压。
 2. 关闭 ZBrush，双击 `安装.bat`，按 **1 = 中文** 或 **2 = English**。
    - 没找到 ZBrush 时，把 ZBrush 的安装文件夹拖到 `安装.bat` 上。
    - 提示写不进去时，右键选「以管理员身份运行」。
@@ -97,7 +97,7 @@ python generate_plugin.py          # 生成 build/{zh,en}/{2022,2025}/GrooveFix.
 py -3.12 -m venv .venv312
 .venv312\Scripts\python -m pip install -r requirements.txt
 build_engine.bat                   # 打包计算程序到 dist/GrooveFixEngine
-python make_release.py 1.0.0       # 组装 release/GrooveFix_v1.0.0/ 和 zip
+python make_release.py 1.0.1       # 组装 release/GrooveFix_v1.0.1/ 和 zip
 ```
 
 - 插件源文件是 `zscript/GrooveFix_body.txt`，界面文字在 `generate_plugin.py` 里。
