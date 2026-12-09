@@ -134,4 +134,4 @@ To uninstall, run `卸载.bat`.
 
 See [docs/manual_en.html](docs/manual_en.html).
 
-MIT License.
+GNU AGPL-3.0 License.
