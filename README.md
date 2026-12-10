@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md) | [日本語](README.ja.md)
+
 # 沟槽修复 GrooveFix · ZBrush 插件
 
 DynaMesh 以后，手指缝、衣褶、发缝这类窄沟，两侧常常往沟里鼓、粘在一起，把沟填浅或者堵死。
