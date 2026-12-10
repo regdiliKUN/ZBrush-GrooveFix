@@ -6,6 +6,7 @@ DynaMesh 以后，手指缝、衣褶、发缝这类窄沟，两侧常常往沟�
 这个插件按两端还完好的沟形，把受损那一段重新刻开：去掉伸进沟里的凸粒，打通横跨两壁的“小桥”，沟底自然接回两端。
 
 - 实测通过：**ZBrush 2022.0.5 / 2024.0.4 / 2025.0.1 / 2026.1**，有中文版和英文版
+- v1.0.2 新增日文版（日本語）：界面和计算报告都是日文，功能代码与中英文版相同
 - 只改遮罩盖住的地方，遮罩外一个点都不动，也不会把整件重新网格化
 - 可以先预览，不满意一键撤销：网格、多边形组、颜色、遮罩全部原样恢复
 - 可以拿 DynaMesh 之前存下的原件当参考，受损段很长时按原件刻
@@ -19,8 +20,8 @@ ZBrush 里 DynaMesh（分辨率 192）后的衣褶。左：DynaMesh 后，沟被
 
 ## 安装
 
-1. 在 [Releases](../../releases) 里下载 `GrooveFix_v1.0.1.zip`，完整解压。
-2. 关闭 ZBrush，双击 `安装.bat`，按 **1 = 中文** 或 **2 = English**。
+1. 在 [Releases](../../releases) 里下载 `GrooveFix_v1.0.2.zip`，完整解压。
+2. 关闭 ZBrush，双击 `安装.bat`，按 **1 = 中文**、**2 = English** 或 **3 = 日本語**。
    - 没找到 ZBrush 时，把 ZBrush 的安装文件夹拖到 `安装.bat` 上。
    - 提示写不进去时，右键选「以管理员身份运行」。
 3. 打开 ZBrush，在 **Z插件 → 沟槽修复** 里使用。第一次启动会自动编译插件。
@@ -95,11 +96,11 @@ ZBrush 里 DynaMesh（分辨率 192）后的衣褶。左：DynaMesh 后，沟被
 ## 修改 / 构建
 
 ```
-python generate_plugin.py          # 生成 build/{zh,en}/{2022,2025}/GrooveFix.txt
+python generate_plugin.py          # 生成 build/{zh,en,ja}/{2022,2025}/GrooveFix.txt
 py -3.12 -m venv .venv312
 .venv312\Scripts\python -m pip install -r requirements.txt
 build_engine.bat                   # 打包计算程序到 dist/GrooveFixEngine
-python make_release.py 1.0.1       # 组装 release/GrooveFix_v1.0.1/ 和 zip
+python make_release.py 1.0.2       # 组装 release/GrooveFix_v1.0.2/ 和 zip
 ```
 
 - 插件源文件是 `zscript/GrooveFix_body.txt`，界面文字在 `generate_plugin.py` 里。
@@ -119,13 +120,13 @@ python make_release.py 1.0.1       # 组装 release/GrooveFix_v1.0.1/ 和 zip
 When the two walls bulge in, fuse together or fill the groove, it re-cuts the damaged stretch from the groove shape at the intact ends.
 It removes lumps that stick into the groove and opens the "bridges" across it.
 
-- Tested on ZBrush 2022.0.5 / 2024.0.4 / 2025.0.1 / 2026.1, Chinese and English UI.
+- Tested on ZBrush 2022.0.5 / 2024.0.4 / 2025.0.1 / 2026.1, Chinese and English UI (Japanese UI added in v1.0.2).
 - Only the masked area changes. Nothing outside the mask moves, and the mesh is not remeshed.
 - Preview and one-click undo. Undo restores mesh, polygroups, polypaint and mask exactly.
 - Optional reference mesh: the pre-DynaMesh original.
 - The engine is bundled, so no Python install is needed.
 
-**Install:** download the zip from Releases, unzip it, close ZBrush and run `安装.bat`. Choose `2` for English.
+**Install:** download the zip from Releases, unzip it, close ZBrush and run `安装.bat`. Choose `2` for English (`3` = Japanese).
 The plugin appears under **ZPlugin → Groove Fix**. The engine goes to `C:\ZGroove`.
 To uninstall, run `卸载.bat`.
 

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ZBrush 溝修復 - 使い方</title>
+<style>
+  body { font-family: "Yu Gothic UI", "Meiryo", "Segoe UI", sans-serif; max-width: 860px; margin: 32px auto; padding: 0 20px; line-height: 1.75; color: #222; background: #fafafa; }
+  h1 { font-size: 26px; border-bottom: 2px solid #c8a96a; padding-bottom: 8px; }
+  h2 { font-size: 20px; margin-top: 30px; color: #6b4f1d; }
+  pre { white-space: pre-wrap; font-family: inherit; background: #fff; border: 1px solid #e3dccd; border-radius: 6px; padding: 14px 18px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  td, th { border: 1px solid #e3dccd; padding: 6px 10px; vertical-align: top; text-align: left; }
+  th { background: #f3ecdf; white-space: nowrap; }
+</style>
+</head>
+<body>
+<h1>ZBrush 溝修復（Groove Fix）</h1>
+<p>DynaMesh の後、指の間・服のしわ・髪の分け目などの細い溝は両側から盛り上がってくっつき、浅くなったり塞がったりしがちです。溝修復は、損傷した区間を両端の無傷の溝の形に合わせて彫り直します。溝に飛び出たこぶを取り、溝をまたぐ橋を開け、溝の底を両端へつなげます。マスクの外は変わらず、リメッシュもしません。</p>
+<h2>手順</h2>
+<pre>1. サブツール（DynaMesh 後のモデル。サブディビジョンレベルやレイヤーなし）を選びます。
+2. Ctrl＋ペイントで、損傷した溝に沿って帯状にマスクを描きます。両端の無傷の溝も少し覆います。
+3. Zプラグイン > 溝修復 > 修復プレビュー。結果がサブツールに入り、変更部分は薄く、要確認の所は濃くマスクされます。
+4. 斜めから確認します。「適用」で確定しマスクを消します。「修復を取り消す」でモデル（メッシュ・ポリグループ・色・マスク）を戻し、「修復幅」「深さ」を変えて再プレビューできます。</pre>
+<h2>スライダー</h2>
+<table>
+<tr><th>修復幅</th><td>彫り直す溝の幅。100 = 両端の無傷の溝と同じ幅。</td></tr>
+<tr><th>深さ</th><td>彫り直す溝の深さ。100 = 両端の無傷の溝と同じ深さ。</td></tr>
+</table>
+<h2>参照モデル</h2>
+<pre>DynaMesh 前に保存したコピー（同じ位置）を選び「参照に設定」を押します。「参照を使う」をオンにすると、両端からの推定ではなく参照モデルの溝形で彫ります。</pre>
+<h2>注意</h2>
+<pre>溝の中の材料を削るだけで、足したりマスクの外を変えたりしません。
+変更部分は三角ポリゴンになります。もう一度 DynaMesh するなら解像度を上げないと、溝がまたくっつきます。
+「修復を取り消す」は同じ ZBrush セッション内で使えます。失敗時の詳細：C:\ZGroove\report_log.txt
+計算中は黒いコマンドウィンドウが開きます。自動で閉じるので閉じないでください。
+ポリペイントのないメッシュでも使えます。書き出しの間だけ Colorize をオンにし（マスクを書き出すため）、後で元に戻します。
+既知の制限：溝の端ぎりぎりのこぶは残ることがあります。溝の底に 1 エッジより細いすき間が残ることがあります。同じ入力でも 2 回の結果が部分的にわずかに（1 エッジ未満）異なることがあります。</pre>
+<p><small>Groove Fix 1.0.2</small></p>
+</body>
+</html>

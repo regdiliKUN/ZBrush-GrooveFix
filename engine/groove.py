@@ -46,11 +46,15 @@ class Params:
 
 
 class Flag:
-    def __init__(self, point, code, text_zh, text_en):
+    def __init__(self, point, code, text_zh, text_en, text_ja=None):
         self.point = np.asarray(point, float)
         self.code = code
         self.zh = text_zh
         self.en = text_en
+        self.ja = text_ja or text_en
+
+    def text(self, lang):
+        return {"zh": self.zh, "ja": self.ja}.get(lang, self.en)
 
 
 class Segment:
@@ -821,7 +825,8 @@ def analyze_segment(ctx, S, params, sdf, seg_id=0, log=print, reference=False):
             if insel[a0:a1 + 1].mean() > 0.5 and (s[a1] - s[a0]) > 1.5 * h:
                 seg.flags.append(Flag(P2[end] - 0.3 * D[end] * N2[end], "ONESIDE",
                                       "沟在这里断了，没有修；如果沟本来还要往前延伸，请把遮罩延长到完好处",
-                                      "The groove stops here and was left as is; if it should go on, extend the mask to intact groove"))
+                                      "The groove stops here and was left as is; if it should go on, extend the mask to intact groove",
+                                      "溝はここで途切れているので修復していません。続くはずなら、マスクを無傷の所まで延ばしてください"))
             state[a0:a1 + 1] = NOGROOVE
             continue
         active[a0:a1 + 1] = True
@@ -829,7 +834,8 @@ def analyze_segment(ctx, S, params, sdf, seg_id=0, log=print, reference=False):
         if length > max(14.0 * h, 5.0 * Dref):
             seg.flags.append(Flag(p_mid, "LONG",
                                   "受损段很长，中间的沟形是按两端推算的，请确认",
-                                  "Long damaged stretch; the middle follows the two ends, please check"))
+                                  "Long damaged stretch; the middle follows the two ends, please check",
+                                  "損傷区間が長く、中央の溝形は両端から推定しました。確認してください"))
     damaged = (state == FILLED) | (state == BRIDGE) | (state == BUMP)
     # profile of each carved stretch: average shape of the references on its left and
     # right, blended linearly along the stretch; rows that are trustworthy at the
@@ -915,7 +921,8 @@ def analyze_segment(ctx, S, params, sdf, seg_id=0, log=print, reference=False):
     if cross.any():
         k = int(np.argmax(cross.sum(1)))
         seg.flags.append(Flag(P2[k] - 0.5 * D[k] * N2[k], "CROSS",
-                              "两侧沟壁推算有冲突，这里没刻到底", "Wall estimate conflict, carved shallower here"))
+                              "两侧沟壁推算有冲突，这里没刻到底", "Wall estimate conflict, carved shallower here",
+                              "両側の溝壁の推定が食い違うため、ここは浅めに彫りました"))
 
     seg.ok = True
     seg.s, seg.P, seg.T, seg.B, seg.N = s, P2, T2, B2, N2

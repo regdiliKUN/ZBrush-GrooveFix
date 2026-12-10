@@ -1,10 +1,10 @@
 ﻿# ZBrush 沟槽修复（GrooveFix）安装 / 卸载脚本，由 安装.bat、卸载.bat 调用。
-# 用法: install.ps1 [zh|en] [-uninstall] [ZBrush 安装目录 ...]
+# 用法: install.ps1 [zh|en|ja] [-uninstall] [ZBrush 安装目录 ...]
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $lang = 'zh'; $extra = @(); $remove = $false
 foreach ($a in $args) {
-  if ($a -eq 'zh' -or $a -eq 'en') { $lang = $a } elseif ($a -eq '-uninstall') { $remove = $true } elseif ($a) { $extra += $a }
+  if ($a -eq 'zh' -or $a -eq 'en' -or $a -eq 'ja') { $lang = $a } elseif ($a -eq '-uninstall') { $remove = $true } elseif ($a) { $extra += $a }
 }
 Write-Host '== ZBrush 沟槽修复 / Groove Fix ==' -ForegroundColor Cyan
 $home2 = 'C:\ZGroove'
@@ -101,5 +101,5 @@ if ($done -eq 0 -and $failed -eq 0) {
   exit 1
 }
 Write-Host ''
-Write-Host '完成。启动 ZBrush 后在 Z插件 菜单里找「沟槽修复」。 / Done: ZPlugin > Groove Fix.' -ForegroundColor Cyan
+Write-Host '完成。启动 ZBrush 后在 Z插件 菜单里找「沟槽修复」。 / Done: ZPlugin > Groove Fix. / 完了：Zプラグイン > 溝修復' -ForegroundColor Cyan
 exit $failed

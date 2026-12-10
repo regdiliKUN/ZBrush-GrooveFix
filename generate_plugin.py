@@ -1,7 +1,7 @@
 """由 zscript/GrooveFix_body.txt 生成 ZBrush 沟槽修复插件。
 
 用法:
-  python generate_plugin.py          -> build/{zh,en}/{2022,2025}/GrooveFix.txt
+  python generate_plugin.py          -> build/{zh,en,ja}/{2022,2025}/GrooveFix.txt
   python generate_plugin.py --test   -> 另外生成 build/test/...（多一个带快捷键的自检按钮，只给虚拟机用）
 2022 版给 2022/2024 用，2025 版给 2025/2026 用。
 """
@@ -10,7 +10,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 TEXT = {
     "zh": {
@@ -95,6 +95,49 @@ TEXT = {
         "m_nopend": "Nothing to confirm. Select the SubTool that was just repaired.",
         "m_noorig": "The backup from before the repair is missing. Use Ctrl+Z instead.",
         "m_refset": "Reference set: ",
+        "b_test": "GF Test",
+        "b_test2": "GF Dyna",
+        "h_test": "test build",
+    },
+    "ja": {
+        "pal": "溝修復",
+        "b_prev": "修復プレビュー",
+        "h_prev": "損傷した溝をマスクで覆い（両端の無傷の溝も少し含める）、ここを押します。結果は現在のモデルに入り、変更部分は薄くマスクされます。",
+        "b_range": "修復幅",
+        "h_range": "彫り直す溝の幅。100 = 両端の無傷の溝と同じ幅。小さくすると細く、大きくすると両側の盛り上がりも削ります。",
+        "b_depth": "深さ",
+        "h_depth": "彫り直す溝の深さ。100 = 両端の無傷の溝と同じ深さ。",
+        "b_apply": "適用",
+        "h_apply": "満足したら押します：プレビュー用マスクを消し、バックアップを削除します。",
+        "b_undo": "修復を取り消す",
+        "h_undo": "修復前のモデルに戻します（メッシュ・ポリグループ・色・マスク）。パラメータを変えて再プレビューできます。",
+        "b_useref": "参照を使う",
+        "h_useref": "オンにすると、両端からの推定ではなく参照モデル（DynaMesh 前の元モデル）の溝形で修復します。",
+        "b_setref": "参照に設定",
+        "h_setref": "DynaMesh 前に保存した元モデルを選んで押すと参照として記録します。修復するモデルと位置が重なっている必要があります。",
+        "b_clrref": "参照を解除",
+        "h_clrref": "参照モデルを使わなくなります。",
+        "l_ref0": "参照＝未設定",
+        "l_ref": "参照＝",
+        "h_lref": "現在の参照モデル。",
+        "b_help": "使い方",
+        "h_help": "使い方の説明を開きます。",
+        "m_work": "溝修復を計算中",
+        "m_hint": "良ければ「適用」。だめなら「修復を取り消す」を押し、「修復幅」「深さ」を変えて再プレビュー。",
+        "m_nomesh": "選択中のモデルは編集可能な PolyMesh 3D ではありません。キャンバスに置いて Edit モードにしてください。",
+        "m_sdiv": "このモデルにはサブディビジョンレベルがあります。DynaMesh 後のモデルにはないはずです。修復するなら先に削除してください。",
+        "m_layers": "このモデルにはレイヤーがあります。修復でメッシュが置き換わりレイヤーが失われるので、先に Bake All してください。",
+        "m_noeng": "計算プログラム C:/ZGroove/engine が見つかりません。インストーラーを再実行してください。",
+        "m_many": "サブツールが 512 個を超える場合は未対応です。",
+        "m_noexp": "モデルの書き出しに失敗しました。C ドライブの空き容量と C:/ZGroove があるか確認してください。",
+        "m_fail": "計算が完了しませんでした：",
+        "m_nostart": "計算プログラムが起動しません。インストールと、ウイルス対策が C:/ZGroove/engine/GrooveFixEngine.exe を止めていないか確認して。",
+        "m_refmiss": "「参照を使う」がオンですが参照が未設定です。DynaMesh 前の元モデルを選び「参照に設定」を押してください。",
+        "m_applied": "適用しました。プレビュー用マスクを消しました。",
+        "m_undone": "修復前のモデルに戻しました。",
+        "m_nopend": "確認待ちの修復がありません。先ほど修復したモデルを選んでください。",
+        "m_noorig": "修復前のバックアップがないため自動で戻せません。Ctrl+Z で戻してください。",
+        "m_refset": "参照に設定しました：",
         "b_test": "GF Test",
         "b_test2": "GF Dyna",
         "h_test": "test build",
@@ -200,7 +243,7 @@ def write(name, text):
 
 
 if __name__ == "__main__":
-    for lang in ("zh", "en"):
+    for lang in ("zh", "en", "ja"):
         for ver in ("2022", "2025"):
             write("%s/%s" % (lang, ver), build(lang, ver))
             if "--test" in sys.argv:

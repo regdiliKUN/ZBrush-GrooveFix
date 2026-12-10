@@ -263,7 +263,7 @@ def run(model_name, outdir, depth=100, width=100, use_ref=False, seed=0, mask_st
         ref = os.path.join(outdir, tag + "_reference.obj")
         models.write_obj_mask(ref, Vg, Fg, None)
     out = os.path.join(outdir, tag + "_result.obj")
-    job = dict(**{"in": inp}, out=out, depth=depth, width=width, lang="zh", ref=ref,
+    job = dict(**{"in": inp}, out=out, depth=depth, width=width, lang=os.environ.get("GF_LANG", "zh"), ref=ref,
                debug=os.path.join(outdir, tag + "_debug"))
     logs = []
     rep = gf_engine.run(job, log=lambda m: logs.append(str(m)))

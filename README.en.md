@@ -6,6 +6,7 @@ After DynaMesh, narrow grooves such as finger gaps, cloth folds and hair parting
 This plugin re-cuts the damaged stretch from the groove shape at the two intact ends: it removes lumps that stick into the groove, opens the little "bridges" spanning the two walls, and joins the groove bottom smoothly back to both ends.
 
 - Tested on **ZBrush 2022.0.5 / 2024.0.4 / 2025.0.1 / 2026.1**, Chinese and English builds
+- v1.0.2 adds a Japanese build: UI and engine report in Japanese, same code as the Chinese and English builds
 - Only the masked area changes; not a single point outside the mask moves, and the whole part is not remeshed
 - Preview first and undo in one click if you don't like it: mesh, polygroups, colour and mask are all restored exactly
 - You can use the original saved before DynaMesh as a reference; for long damaged stretches it cuts from the original
@@ -19,8 +20,8 @@ Cloth folds after DynaMesh (resolution 192) in ZBrush. Left: after DynaMesh, the
 
 ## Installation
 
-1. Download `GrooveFix_v1.0.1.zip` from [Releases](../../releases) and extract all of it.
-2. Close ZBrush, double-click `安装.bat` (install) and press **1 = Chinese** or **2 = English**.
+1. Download `GrooveFix_v1.0.2.zip` from [Releases](../../releases) and extract all of it.
+2. Close ZBrush, double-click `安装.bat` (install) and press **1 = Chinese**, **2 = English** or **3 = Japanese**.
    - If ZBrush is not found, drag the ZBrush installation folder onto `安装.bat`.
    - If it says it cannot write, right-click and choose "Run as administrator".
 3. Open ZBrush and use it from **ZPlugin → Groove Fix**. The plugin compiles automatically on first start.
@@ -95,11 +96,11 @@ See [验收记录.md](验收记录.md) (Chinese).
 ## Modifying / building
 
 ```
-python generate_plugin.py          # generate build/{zh,en}/{2022,2025}/GrooveFix.txt
+python generate_plugin.py          # generate build/{zh,en,ja}/{2022,2025}/GrooveFix.txt
 py -3.12 -m venv .venv312
 .venv312\Scripts\python -m pip install -r requirements.txt
 build_engine.bat                   # package the calculation program into dist/GrooveFixEngine
-python make_release.py 1.0.1       # assemble release/GrooveFix_v1.0.1/ and the zip
+python make_release.py 1.0.2       # assemble release/GrooveFix_v1.0.2/ and the zip
 ```
 
 - The plugin source is `zscript/GrooveFix_body.txt`; UI text lives in `generate_plugin.py`.

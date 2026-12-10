@@ -11,7 +11,7 @@ import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-VER = sys.argv[1] if len(sys.argv) > 1 else "1.0.1"
+VER = sys.argv[1] if len(sys.argv) > 1 else "1.0.2"
 
 README = """ZBrush 沟槽修复插件（GrooveFix）v{ver}
 
@@ -50,7 +50,7 @@ def main():
     os.makedirs(out)
     for f in ("安装.bat", "卸载.bat", "install.ps1"):
         shutil.copy(os.path.join(ROOT, "package", f), out)
-    for lang in ("zh", "en"):
+    for lang in ("zh", "en", "ja"):
         for ver in ("2022", "2025"):
             d = os.path.join(out, "build", lang, ver)
             os.makedirs(d)
